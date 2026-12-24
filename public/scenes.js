@@ -1,0 +1,45 @@
+// One entry per scene. Coordinates are on a 1600x900 picture.
+//
+// To use real art: save it as assets/scenes/<id>.webp, set image: 'assets/scenes/<id>.webp',
+// open /?trace=<id>, click along the route, and paste the result into `route`.
+// Keep routes inside x 200-1400 and y 110-790, or odd-shaped windows will crop them.
+//
+// Without an image, a stand-in landscape is drawn from `colors` (sky top, sky bottom, far land, near land).
+export const scenes = [
+  { id: 'summit', name: 'Summit', from: 'River mouth', to: 'Snowy peak', mover: 'light', effect: 'snow',
+    colors: ['#27315c', '#b98a9a', '#6b6a8e', '#1c2b33'], land: 'mountain',
+    route: [[250, 760], [390, 720], [470, 640], [610, 660], [720, 580], [850, 590], [930, 490], [1050, 460], [1090, 360], [1200, 300], [1260, 190]] },
+  { id: 'shoreline', name: 'Shoreline', from: 'Top of the beach', to: 'Open water', mover: 'turtle', effect: 'glints',
+    colors: ['#2c4a6e', '#eab38f', '#2f7f8f', '#d9b68a'], land: 'sea',
+    route: [[240, 770], [400, 730], [540, 750], [680, 680], [830, 690], [960, 610], [1110, 600], [1230, 520], [1370, 480]] },
+  { id: 'lighthouse', name: 'Lighthouse', from: 'Harbour', to: 'Lighthouse island', mover: 'boat', effect: 'glints',
+    colors: ['#232f57', '#d58f7c', '#2e5673', '#132a40'], land: 'sea',
+    route: [[240, 740], [420, 700], [560, 740], [740, 650], [880, 670], [1010, 580], [1160, 580], [1260, 490], [1370, 460]] },
+  { id: 'night-drive', name: 'Night drive', from: 'City edge', to: 'Cliff village', mover: 'car', effect: 'stars',
+    colors: ['#0d1330', '#5b4a7d', '#2b2f57', '#0f1526'], land: 'hills',
+    route: [[230, 770], [420, 760], [560, 690], [700, 710], [850, 620], [980, 640], [1100, 540], [1220, 530], [1360, 430]] },
+  { id: 'alpine-rail', name: 'Alpine rail', from: 'Valley station', to: 'High pass', mover: 'train', effect: 'mist',
+    colors: ['#3b5a7a', '#d9c3b0', '#6d8796', '#24403c'], land: 'mountain',
+    route: [[230, 750], [430, 740], [600, 680], [780, 670], [920, 580], [1060, 560], [1180, 450], [1360, 390]] },
+  { id: 'balloon', name: 'Balloon', from: 'Meadow', to: 'Far ridge', mover: 'balloon', effect: 'clouds',
+    colors: ['#46638f', '#f0b98f', '#8b86a6', '#3d5145'], land: 'hills',
+    route: [[240, 740], [370, 610], [530, 520], [700, 470], [860, 390], [1010, 350], [1160, 270], [1360, 290]] },
+  { id: 'river', name: 'River', from: 'Forest spring', to: 'Quiet lake', mover: 'canoe', effect: 'glints',
+    colors: ['#29495a', '#c9b98f', '#4b7a6c', '#15302c'], land: 'hills',
+    route: [[240, 780], [410, 740], [480, 650], [640, 640], [760, 700], [910, 650], [980, 560], [1140, 560], [1240, 480], [1370, 470]] },
+  { id: 'dunes', name: 'Dunes', from: 'Camp', to: 'Oasis', mover: 'camel', effect: 'sand',
+    colors: ['#4c3c66', '#f0a878', '#c9805a', '#6b3f38'], land: 'hills',
+    route: [[230, 740], [390, 680], [560, 710], [720, 630], [890, 660], [1040, 570], [1200, 580], [1370, 480]] },
+  { id: 'temple-steps', name: 'Temple steps', from: 'Village', to: 'Hilltop shrine', mover: 'lantern', effect: 'fireflies',
+    colors: ['#1d2348', '#a8637a', '#4a4468', '#16242a'], land: 'mountain',
+    route: [[250, 770], [430, 750], [530, 670], [690, 660], [780, 570], [930, 560], [1010, 460], [1140, 430], [1200, 330], [1290, 240]] },
+  { id: 'deep-sea', name: 'Deep sea', from: 'Surface', to: 'Glowing reef', mover: 'submarine', effect: 'bubbles',
+    colors: ['#2f8fa8', '#0f3d63', '#0d3152', '#071a30'], land: 'sea',
+    route: [[660, 130], [800, 210], [960, 230], [1060, 330], [980, 440], [830, 490], [760, 590], [880, 680], [1060, 690], [1230, 770]] },
+  { id: 'space', name: 'Space', from: 'Small moon', to: 'Ringed planet', mover: 'probe', effect: 'stars',
+    colors: ['#070916', '#2b2450', '#1a1838', '#0b0c1e'], land: 'space',
+    route: [[240, 740], [420, 640], [600, 610], [780, 530], [940, 420], [1100, 390], [1230, 300]] },
+  { id: 'autumn-ride', name: 'Autumn ride', from: 'Farmhouse', to: 'Hill café', mover: 'cyclist', effect: 'leaves',
+    colors: ['#5b5f86', '#f2b37e', '#b5654a', '#4a2f2c'], land: 'hills',
+    route: [[230, 760], [400, 710], [550, 730], [700, 650], [860, 660], [1000, 570], [1150, 550], [1250, 460], [1370, 420]] },
+];

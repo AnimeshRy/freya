@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freya</title>
+<meta name="description" content="A Pomodoro timer that goes somewhere. You travel while you focus and stop while you rest.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23171717'/><path d='M6 24Q14 23 15 16T25 9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/><circle cx='25' cy='9' r='3.5' fill='%23fff'/></svg>">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="3"/></symbol>
+  <symbol id="i-skip" viewBox="0 0 24 24"><path d="M6 6.5v11l8.5-5.5zM18 6.5v11"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4.5H4.5V9M15 4.5h4.5V9M9 19.5H4.5V15M15 19.5h4.5V15"/></symbol>
+  <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4.5 9H9V4.5M19.5 9H15V4.5M4.5 15H9v4.5M19.5 15H15v4.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></symbol>
+</svg>
+
+<div id="home" hidden>
+  <nav>
+    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25Q14 24 15.5 16T26 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="26" cy="8" r="4" fill="currentColor"/></svg>Freya</a>
+    <a class="link" href="#places">Places</a>
+    <a class="link" href="#how">How it works</a>
+    <a class="link" href="#sound">Sound</a>
+  </nav>
+
+  <form id="trip">
+    <header id="top">
+      <h1>A timer that goes somewhere</h1>
+      <p>Pick a place and set your times. You travel while you focus and stop while you rest.</p>
+    </header>
+
+    <div id="builder">
+      <section id="hero" aria-label="Preview">
+        <svg id="preview" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <canvas id="preview-air" aria-hidden="true"></canvas>
+        <div class="place" aria-live="polite"><h2 id="place-name"></h2><p id="place-route"></p></div>
+        <p class="speed">Preview, sped up</p>
+        <div class="flip">
+          <button type="button" id="prev" class="round" aria-label="Previous place"><svg><use href="#i-prev"/></svg></button>
+          <button type="button" id="next" class="round" aria-label="Next place"><svg><use href="#i-next"/></svg></button>
+        </div>
+      </section>
+
+      <section id="panel" aria-label="Trip settings">
+        <div class="chips">
+          <button type="button" class="chip" data-preset="25,5">25 / 5</button>
+          <button type="button" class="chip" data-preset="50,10">50 / 10</button>
+        </div>
+        <label class="dial big"><input name="focus" type="number" inputmode="numeric" required><span>min focus</span></label>
+        <div class="pair">
+          <label class="dial"><input name="rest" type="number" inputmode="numeric" required><span>min break</span></label>
+          <label class="dial"><input name="rounds" type="number" inputmode="numeric" required><span>rounds</span></label>
+        </div>
+        <output id="total"></output>
+        <button class="pill primary large">Start trip</button>
+      </section>
+    </div>
+
+    <section id="places">
+      <h2>Twelve places to go</h2>
+      <fieldset id="gallery"><legend class="sr">Place</legend></fieldset>
+    </section>
+  </form>
+
+  <section id="how">
+    <div>
+      <h2>You only move when you focus</h2>
+      <p>The line climbs while you work and goes flat while you rest. This is the trip you have set up now, if you left this minute.</p>
+    </div>
+    <figure id="profile"></figure>
+  </section>
+
+  <section id="sound">
+    <div>
+      <h2>Brown noise, with music if you want it</h2>
+      <p>Noise is made in your browser as you listen. The music is an hour of calm ambient pieces. Set the mix here and it carries into your trip.</p>
+      <button type="button" id="listen" class="pill"><svg><use href="#i-play"/></svg><span>Listen</span></button>
+    </div>
+    <div class="mixer">
+      <label class="dial level"><input data-level="noise" type="range" min="0" max="1" step="0.01"><span>Noise</span></label>
+      <label class="dial level"><input data-level="music" type="range" min="0" max="1" step="0.01"><span>Music</span></label>
+    </div>
+  </section>
+
+  <section id="close">
+    <h2>Your place is waiting</h2>
+    <p id="close-line"></p>
+    <button form="trip" class="pill primary large">Start trip</button>
+  </section>
+
+  <footer>
+    <p>No account. Your settings stay in this browser.</p>
+    <p>Music by <a href="https://archive.org/details/holizna-cc-0-cosmic-waves">HoliznaCC0</a>, public domain</p>
+  </footer>
+</div>
+
+<main id="session" hidden>
+  <svg id="stage" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+  <section id="hud">
+    <p id="phase" role="status"></p>
+    <p id="clock" role="timer"></p>
+    <div id="bar" aria-hidden="true"></div>
+    <p id="where"></p>
+  </section>
+  <section id="arrival" hidden>
+    <h2>You made it</h2>
+    <p id="summary"></p>
+    <button type="button" id="again" class="pill primary large">Choose another trip</button>
+  </section>
+  <p id="hint" hidden>Click anywhere to bring the sound back</p>
+  <div id="controls">
+    <button type="button" id="pause" class="round main"><svg><use href="#i-pause"/></svg></button>
+    <button type="button" id="skip" class="pill"><svg><use href="#i-skip"/></svg>Skip break</button>
+    <i></i>
+    <label class="dial level small"><input data-level="noise" type="range" min="0" max="1" step="0.01"><span>Noise</span></label>
+    <label class="dial level small"><input data-level="music" type="range" min="0" max="1" step="0.01"><span>Music</span></label>
+    <button type="button" id="mute" class="round"><svg><use href="#i-sound"/></svg></button>
+    <i></i>
+    <button type="button" id="full" class="round"><svg><use href="#i-expand"/></svg></button>
+    <button type="button" id="end" class="round" aria-label="End trip" title="End trip"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <dialog id="leave">
+    <h2>End this trip?</h2>
+    <p>You will lose your place on the route.</p>
+    <form method="dialog"><button class="pill">Keep going</button><button class="pill primary" value="end">End trip</button></form>
+  </dialog>
+</main>
+</body>
+</html>
